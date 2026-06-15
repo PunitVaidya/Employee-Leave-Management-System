@@ -1,0 +1,156 @@
+package org.techhub.controller;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+
+import org.techhub.model.LeaveModel;
+import org.techhub.service.LeaveService;
+import org.techhub.service.LeaveServiceImpl;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/approvedLeaves")
+public class ApprovedLeaveServlet extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+
+    LeaveService service =
+    new LeaveServiceImpl();
+
+    protected void doGet(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out =
+        response.getWriter();
+
+        ArrayList<LeaveModel> list =
+        service.approvedLeaves();
+
+        out.println("<!DOCTYPE html>");
+
+        out.println("<html>");
+
+        out.println("<head>");
+
+        out.println("<meta charset='UTF-8'>");
+
+        out.println("<title>Approved Leaves</title>");
+
+        out.println("<link href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet'>");
+
+        out.println("</head>");
+
+        out.println("<body class='bg-light'>");
+
+        out.println("<div class='container mt-5'>");
+
+        out.println("<div class='card shadow'>");
+
+        out.println("<div class='card-header bg-success text-white'>");
+
+        out.println("<h3 class='text-center'>Approved Leaves</h3>");
+
+        out.println("</div>");
+
+        out.println("<div class='card-body'>");
+
+        out.println("<table class='table table-bordered table-hover'>");
+
+        out.println("<thead class='table-dark'>");
+
+        out.println("<tr>");
+
+        out.println("<th>ID</th>");
+
+        out.println("<th>Employee Name</th>");
+
+        out.println("<th>Leave Type</th>");
+
+        out.println("<th>From Date</th>");
+
+        out.println("<th>To Date</th>");
+
+        out.println("<th>Reason</th>");
+
+        out.println("<th>Status</th>");
+
+        out.println("</tr>");
+
+        out.println("</thead>");
+
+        out.println("<tbody>");
+
+        if(list.size() > 0) {
+
+            for(LeaveModel leave : list) {
+
+                out.println("<tr>");
+
+                out.println("<td>"+leave.getId()+"</td>");
+
+                out.println("<td>"+leave.getName()+"</td>");
+
+                out.println("<td>"+leave.getLeaveType()+"</td>");
+
+                out.println("<td>"+leave.getFromDate()+"</td>");
+
+                out.println("<td>"+leave.getToDate()+"</td>");
+
+                out.println("<td>"+leave.getReason()+"</td>");
+
+                out.println("<td>");
+
+                out.println("<span class='badge bg-success'>");
+
+                out.println(leave.getStatus());
+
+                out.println("</span>");
+
+                out.println("</td>");
+
+                out.println("</tr>");
+            }
+
+        } else {
+
+            out.println("<tr>");
+
+            out.println("<td colspan='7' class='text-center text-danger'>");
+
+            out.println("No Approved Leaves Found");
+
+            out.println("</td>");
+
+            out.println("</tr>");
+        }
+
+        out.println("</tbody>");
+
+        out.println("</table>");
+
+        out.println("</div>");
+
+        out.println("</div>");
+
+        out.println("</div>");
+
+        out.println("</body>");
+
+        out.println("</html>");
+    }
+
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        doGet(request, response);
+    }
+}
